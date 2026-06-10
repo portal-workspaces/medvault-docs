@@ -1,0 +1,89 @@
+site_name: MedVault Developer Docs
+site_description: Developer documentation and architecture guides for the MedVault healthcare platform
+site_url: https://portal-workspaces.github.io/medvault-docs/
+repo_url: https://github.com/portal-workspaces/medvault-docs
+repo_name: portal-workspaces/medvault-docs
+
+nav:
+  - Home: index.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Data Flow: architecture/data-flow.md
+      - Security: architecture/security.md
+  - Getting Started:
+      - Local Setup: getting-started/setup.md
+      - Contributing: getting-started/contributing.md
+  - API Reference:
+      - Conventions: api/overview.md
+      - Patient Records: api/patient-records.md
+      - Appointments: api/appointments.md
+  - Compliance:
+      - HIPAA Checklist: compliance/hipaa-checklist.md
+      - Data Retention: compliance/data-retention.md
+  - Runbooks:
+      - Incident Response: runbooks/incident-response.md
+      - On-Call Guide: runbooks/on-call.md
+  - Architecture Decision Records:
+      - "ADR-001: Microservices Architecture": adr/001-microservices-architecture.md
+      - "ADR-002: FHIR Data Model": adr/002-fhir-data-model.md
+      - "ADR-003: Event-Driven Notifications": adr/003-event-driven-notifications.md
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      separator: '[\s\-\.]+'
+  - tags
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_guess: false
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/portal-workspaces
